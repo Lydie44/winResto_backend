@@ -6,20 +6,23 @@ use Illuminate\Support\Facades\Schema;
 
 return new class extends Migration
 {
-    /**
-     * Run the migrations.
-     */
     public function up(): void
     {
         Schema::create('webhook_logs', function (Blueprint $table) {
             $table->id();
+
+            $table->string('provider');
+
+            $table->string('event');
+
+            $table->json('payload');
+
+            $table->integer('response_code')->nullable();
+
             $table->timestamps();
         });
     }
 
-    /**
-     * Reverse the migrations.
-     */
     public function down(): void
     {
         Schema::dropIfExists('webhook_logs');

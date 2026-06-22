@@ -6,20 +6,31 @@ use Illuminate\Support\Facades\Schema;
 
 return new class extends Migration
 {
-    /**
-     * Run the migrations.
-     */
     public function up(): void
     {
         Schema::create('tenant_registrations', function (Blueprint $table) {
             $table->id();
+
+            $table->string('company_name');
+
+            $table->string('owner_name');
+
+            $table->string('email');
+
+            $table->string('phone')->nullable();
+
+            $table->string('domain')->unique();
+
+            $table->enum('status', [
+                'pending',
+                'approved',
+                'rejected'
+            ])->default('pending');
+
             $table->timestamps();
         });
     }
 
-    /**
-     * Reverse the migrations.
-     */
     public function down(): void
     {
         Schema::dropIfExists('tenant_registrations');
